@@ -9,11 +9,11 @@ _sys.path.insert(0, os.path.join(ROOT, 'pipeline'))
 _sys.path.insert(0, HERE)
 """Post-hoc sensitivity: a smoother CROSSOVER estimator, compared with the pre-registered one.
 
-Pre-registered crossover = cell means of log10 T_mem (saturated random-label runs) and log10 T_gen
+Pre-registered crossing = cell means of log10 T_mem (saturated random-label runs) and log10 T_gen
 (task runs that reached val 0.99), the gap interpolated linearly in log10 P, root of the first
 positive-to-nonpositive sign change.
 
-Smooth crossover = per-seed gap from the matched task and random-label runs at the same (width,
+Smooth crossing = per-seed gap from the matched task and random-label runs at the same (width,
 seed), ridge-penalised logistic on the indicator gap > 0 against log10 P, crossing where the fitted
 probability is 0.5. Needs work/figdata.json from code/figdata.py.
 
@@ -45,7 +45,7 @@ PR = {int(k): v for k, v in C['primes'].items()}
 
 
 def seed_pairs(n, src):
-    """One record per (width, seed): the per-seed crossover gap and the per-seed delay."""
+    """One record per (width, seed): the per-seed crossing gap and the per-seed delay."""
     by = defaultdict(dict)
     for r in src:
         if r['n'] != n or r['op'] != '*':
@@ -215,7 +215,7 @@ print('  median delta: pre %+.3f   smooth %+.3f  spread %s' % (
     st.median(pdelta), D_SM, ['%+.3f' % x for x in pdelta_s]))
 
 print()
-print('=== 3. composite crossover residuals')
+print('=== 3. composite crossing residuals')
 for n in MOD:
     r = res[n]
     r['r_s'] = None if r['s'] is None else r['s'] - (r['L'] + D_SM)
@@ -319,7 +319,7 @@ print('  crossing: median |delta| %.3f  max %.3f' % (st.median(dc), max(dc)))
 print('  onset:    median |delta| %.3f  max %.3f' % (st.median(don), max(don)))
 
 
-# --- write paper/tab/t5.tex (Table 6): the crossover estimator comparison ---
+# --- write paper/tab/t5.tex (Table 6): the crossing estimator comparison ---
 def _fit(xk, yk):
     P = [(res[n][xk], res[n][yk]) for n in MOD
          if res[n][xk] is not None and res[n][yk] is not None]
@@ -346,13 +346,13 @@ _hold_fix = sum(1 for v in _vfix if abs(v) <= TAU)
 _dpre = st.median([PR[n]['onset'] - PR[n]['cross'] for n in PRIMES])
 _f = lambda v: '$%+.3f$' % v
 _t5 = ('\\begin{table}[h!]\n\\centering\n'
- '\\caption{\\textbf{Post-hoc sensitivity check for the crossover estimator, not the pre-registered\n'
+ '\\caption{\\textbf{Post-hoc sensitivity check for the crossing estimator, not the pre-registered\n'
  'analysis.} The smooth crossing is the width where a logistic fit, with a ridge penalty of $10^{-3}$ on both coefficients, to the per-seed\n'
  'indicator $\\log_{10}T_{\\rm mem}>\\log_{10}T_{\\rm gen}$ crosses probability $0.5$. The smooth\n'
  'residual is quoted against the prime offset refitted under the same smooth estimator\n'
  '($\\delta=%.3f$); with the pre-registered $\\delta=%.3f$ held fixed it is %s dex, with $%d$\n'
  'of $16$ moduli inside $\\tau$. The recovered budget solves the crossing condition of\n'
- 'Eqs.~\\eqref{eq:tgen} and~\\eqref{eq:tmem} for $K$ at the smooth crossing, and the rank correlation, the slope and the onset-minus-crossover difference\n'
+ 'Eqs.~\\eqref{eq:tgen} and~\\eqref{eq:tmem} for $K$ at the smooth crossing, and the rank correlation, the slope and the onset-minus-crossing difference\n'
  'are computed with the same estimator on both axes. The smooth column is a single computation at\n'
  'the smooth crossing with no bootstrap over seeds, so it carries no interval. The last row is a diagnostic of the two offsets rather than a duration\n'
  '(Section~\\ref{sec:partial}): by Eq.~\\eqref{eq:identity} it is the empirical difference of the two\n'
@@ -361,13 +361,13 @@ _t5 = ('\\begin{table}[h!]\n\\centering\n'
  '\\label{tab:crosssens}\n'
  '\\footnotesize\n\\setlength{\\tabcolsep}{6pt}\n\\begin{tabular}{lcc}\n\\toprule\n'
  ' & pre-registered & smooth (post-hoc) \\\\\n\\midrule\n'
- 'mean crossover residual (dex) & %s & %s \\\\\n'
+ 'mean crossing residual (dex) & %s & %s \\\\\n'
  'recovered budget $K_{\\rm eff}/K$, mean & $%.2f$ & $%.2f$ \\\\\n'
  'recovered budget $K_{\\rm eff}/K$, range & $%.2f$ to $%.2f$ & $%.2f$ to $%.2f$ \\\\\n'
  'moduli inside $\\tau=%.3f$ & $%d/16$ & $%d/16$ \\\\\n'
  'Spearman $\\rho$ (crossing, onset) & %s & %s \\\\\n'
  'OLS slope, onset on crossing & %s & %s \\\\\n'
- 'onset $-$ crossover, composite minus prime (dex) & %s & %s \\\\\n'
+ 'onset $-$ crossing, composite minus prime (dex) & %s & %s \\\\\n'
  '\\bottomrule\n\\end{tabular}\n\\end{table}\n'
  % (D_SM, DELTA_CROSS, _f(st.mean(_vfix)), _hold_fix, _dpre,
     _f(st.mean(_vpre)), _f(st.mean(_vs)),

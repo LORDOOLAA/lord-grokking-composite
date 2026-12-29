@@ -59,7 +59,7 @@ def f3():
             ax.set_xlim(0.6, 3.4)
         else:
             ax.set_xlim(0.004, 0.041)
-        ax.set_ylabel(('crossover' if key == 'r_cross' else 'onset') + ' residual $r$')
+        ax.set_ylabel(('crossing' if key == 'r_cross' else 'onset') + ' residual $r$')
     group_legend(fig)
     save(fig, 'f3_attribution')
 
@@ -85,11 +85,11 @@ def f4():
     ax.text(94.5, mp - 0.015, 'primes  $%+.3f$' % mp, fontsize=6.2, ha='left', va='top')
     ax.text(94.5, mc + 0.015, 'composites  $%+.3f$' % mc, fontsize=6.2, ha='left', va='bottom')
     ax.set_xlabel('modulus $n$')
-    ax.set_ylabel(r'onset $-$ crossover  ($\log_{10}P$)')
+    ax.set_ylabel(r'onset $-$ crossing  ($\log_{10}P$)')
     ax.set_xlim(93, 149)
     ax.set_ylim(-0.57, 0.34)
     ax.set_xticks([100, 110, 120, 130, 140])
-    ax.set_title('(a) onset minus crossover', fontsize=7.4, loc='left')
+    ax.set_title('(a) onset minus crossing', fontsize=7.4, loc='left')
 
     ax = axes[1]
     cn = [n for n in cn if C[n]['r_onset'] is not None]

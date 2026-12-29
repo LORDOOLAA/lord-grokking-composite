@@ -1,19 +1,19 @@
-"""The effective information budget of the crossover, and where its spread comes from.
+"""The effective information budget of the crossing, and where its spread comes from.
 
 Everything here is arithmetic on the two ledgers and on the published law. No run is
 added, nothing is fitted to the composites except the quantity being reported.
 
 What it computes
   1. The effective budget.  For each modulus the law is solved for the value of K that
-     puts its crossover at the measured crossover (after the prime-calibrated offset), so
+     puts its crossing at the measured crossing (after the prime-calibrated offset), so
      K_eff/K is the factor by which a composite's information budget differs from the
      law's alpha n^2 log2(n+2).  The inversion is exact; the local elasticity
      d log10 P / d log10 K of the law is also reported, because it varies with n and a
      single linear factor is only an approximation to it.
   2. Rival budgets.  Four candidate forms for K, each recalibrated on the four primes by
      the same median-offset rule, and their composite residuals.
-  3. The variance decomposition.  Per-seed crossovers exist at every modulus, so the
-     seed noise of the crossover can be measured directly instead of inferred.  The
+  3. The variance decomposition.  Per-seed crossings exist at every modulus, so the
+     seed noise of the crossing can be measured directly instead of inferred.  The
      between-modulus variance is what is left of the observed spread once the sampling
      error of a ten-seed cell is removed.  Two versions are reported: the sampling error
      measured by the seed bootstrap, and the conservative version that treats a ten-seed
@@ -102,7 +102,7 @@ def k_crt(n):
 # ---------------------------------------------------------------- the law
 
 def l_from_K(n, K, b=None):
-    """The lower crossover of the fitted law in log10 P, for information budget K.
+    """The lower crossing of the fitted law in log10 P, for information budget K.
 
     Same construction as pipeline/law.py: scan for the first sign change of
     log T_gen - log T_mem from below, then bisect.  b overrides the generalisation
@@ -134,7 +134,7 @@ def l_from_K(n, K, b=None):
 
 
 def k_eff(n, l_cross):
-    """Exact inversion: the budget K that puts the law's crossover at l_cross.
+    """Exact inversion: the budget K that puts the law's crossing at l_cross.
 
     From  ln A + a ln n - b ln P = ln B + gamma K / (C P).
     """
@@ -144,7 +144,7 @@ def k_eff(n, l_cross):
 
 
 def elasticity(n, lp):
-    """d log10 P / d log10 K of the law at crossover lp."""
+    """d log10 P / d log10 K of the law at crossing lp."""
     f = law.GAMMA * k_law(n) / (law.C * 10.0 ** lp)
     return -f / (law.b - f)
 
@@ -160,7 +160,7 @@ BUDGETS = [
 # ---------------------------------------------------------------- estimators
 
 def bootstrap_sd(by, n, k=1000, seed=11):
-    """Seed bootstrap of the crossover, returning its SD (same scheme as figdata.bootstrap)."""
+    """Seed bootstrap of the crossing, returning its SD (same scheme as figdata.bootstrap)."""
     rng = random.Random(seed)
     dims = sorted(by)
     crs = []
@@ -179,7 +179,7 @@ def bootstrap_sd(by, n, k=1000, seed=11):
 
 
 def per_seed_crossings(by, n):
-    """Each seed's own crossover, from the matched task and random-label run at each width."""
+    """Each seed's own crossing, from the matched task and random-label run at each width."""
     per = defaultdict(list)
     for dim, d in by.items():
         for s, t in d['task'].items():
@@ -459,7 +459,7 @@ def main():
           'expected SD of 4 draws %.3f, P(sample SD <= %.3f) = %.3f' % (
               dec['seed_sd_prime'], dec['sd10_seednoise'], dec['expected_sd4_seednoise'],
               dec['prime_sd'], dec['p_seednoise']))
-    print('every modulus identifies a crossover for every seed: %s' % dec['n_seeds_all'])
+    print('every modulus identifies a crossing for every seed: %s' % dec['n_seeds_all'])
     print()
     print('=== 4. covariates (permutation p, %d shuffles)' % NPERM)
     for c in covrows:
@@ -474,7 +474,7 @@ def main():
 the four primes by the same median-offset rule before it is scored on the composites, so that the
 offset absorbs whatever level error a form carries. Residuals are measured minus the variant's own
 prime-calibrated prediction, in dex of parameter count, over the sixteen composites. The last
-column is how far the variant moves the law's own crossover, $L(n)-L_{\rm var}(n)$. Dropping the
+column is how far the variant moves the law's own crossing, $L(n)-L_{\rm var}(n)$. Dropping the
 logarithmic term is not separable here: the refitted offset ($1.296$ dex) absorbs the level and only
 the scatter changes. The factored budget is not a re-parameterisation but a different claim, that
 the network stores the prime-power sub-tables instead of the whole table; it is wrong by more than
@@ -506,9 +506,9 @@ budget for $K$ & $\delta$ & mean $r$ & SD & RMSE & worst $|r|$ & shift in $L(n)$
         fh.write(r"""\begin{table}[t]
 \centering
 \caption{The effective information budget per modulus. $K=\alpha n^{2}\log_2(n+2)$ is the
-budget the law assigns; $K_{\rm eff}$ is the budget the law needs to place its crossover at the
-measured crossover after the prime-calibrated offset, obtained by inverting the law rather than by
-a linear approximation to it; $r$ is the measured crossover minus $L(n)+\delta_{\rm cross}$.
+budget the law assigns; $K_{\rm eff}$ is the budget the law needs to place its crossing at the
+measured crossing after the prime-calibrated offset, obtained by inverting the law rather than by
+a linear approximation to it; $r$ is the measured crossing minus $L(n)+\delta_{\rm cross}$.
 The sixteen ratios have mean $%.2f$ and standard deviation $%.2f$.}
 \label{tab:keff}
 \footnotesize

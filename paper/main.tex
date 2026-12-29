@@ -157,7 +157,7 @@ with ablation ratios above $500\times$ between task-relevant and task-irrelevant
 \citet{discretelog2026} shows that the dense Fourier spectrum reported for multiplication is an
 artefact of the additive basis, and that in the multiplicative-character basis a grokked
 transformer at $p=113$ uses four frequencies. All three are circuit-level results on prime or
-composite moduli, and none reports an onset or crossover curve as a function of model size.
+composite moduli, and none reports an onset or crossing curve as a function of model size.
 The closest in spirit, \citet{chen2026monoid}, varies the modulus to change the algebraic
 stratum but holds the training budget fixed.
 
@@ -245,14 +245,14 @@ the measured crossing and onset overlaid.
 the memorisation law of Eq.~\eqref{eq:tmem}, drawn from the printed constants for $n=105$, with
 $K=0.5\,n^{2}\log_{2}(n+2)=37{,}162$ bits. The two cross at $L(n)=5.284$ in $\log_{10}$ parameter
 count (solid vertical). Open markers are the measured cell means over ten seeds; the dashed and the
-dotted verticals are the measured crossover and the measured onset. The measured onset falls to the
+dotted verticals are the measured crossing and the measured onset. The measured onset falls to the
 left of the measured crossing, and the distance between them, $-0.185$ dex, is the
-onset-minus-crossover gap, which Section~\ref{sec:partial} shows to be an offset difference and not
-a delay.
+onset-minus-crossing gap, which Section~\ref{sec:partial} shows to be an offset difference and not
+a delay. The drawing labels this quantity the crossover; the text calls it the crossing.
 \emph{Notes:} both laws fall as parameter count grows, the memorisation law steeply in $1/P$, so the
 crossing comes from the difference in steepness rather than from a minimum in either. Every other
 modulus shows the same construction with its own $L(n)$; Figure~\ref{fig:mechanism} shows the measured
-version at six of the sixteen, and Figure~\ref{fig:delay}(a) plots the onset-minus-crossover difference
+version at six of the sixteen, and Figure~\ref{fig:delay}(a) plots the onset-minus-crossing difference
 for all sixteen.}
 \label{fig:construction}
 \end{figure}
@@ -339,7 +339,7 @@ runs from $1.37$ at $n=98$ to $1.85$ at $n=143$, and the response is one-sided: 
 in $K$ admits no crossing at all. Both are reported alongside the result.
 
 \emph{Variance decomposition.} Every seed carries its own matched task and random-label run at every
-width, so the crossover estimator of Section~\ref{sec:methods} can be applied to a single seed's
+width, so the crossing estimator of Section~\ref{sec:methods} can be applied to a single seed's
 curve, giving ten per-seed crossings per modulus. The between-modulus variance is the observed
 variance of the sixteen residuals less the mean sampling variance of a modulus estimate, the latter
 measured by the seed bootstrap; we also report the conservative version that subtracts the variance
@@ -364,7 +364,7 @@ indicator. ``Tracks $\omega$'' requires $p<0.05$ that survives adding $z$ and th
 ``tracks $z$'' requires $p<0.05$ that survives adding $\omega$. Anything else is reported as not
 separable at this sample size.
 \item No modulus, seed or width is dropped after seeing results. A minimum-of-eight-seeds
-crossover is reported as a sensitivity check, and the effect of treating the two moduli whose
+crossing is reported as a sensitivity check, and the effect of treating the two moduli whose
 onset lies above their own crossing ($108$, $138$) as unresolved is reported as a
 robustness note.
 \end{enumerate}
@@ -399,10 +399,10 @@ are archived with the paper.
 
 Stage A is the reference the composites are judged against, and it also checks that our
 reproduction is close enough to be worth comparing. On the four prime moduli the measured
-crossing sits at $+0.196$, $+0.179$, $+0.182$, $+0.177$ dex from the law's prediction $L(n)$, a
-spread of $0.019$ dex, which is to say at $+0.016$, $-0.001$, $+0.002$, $-0.003$ dex from
-$L(n)+\delta_{\rm cross}$: the level is zero by construction, because $\delta_{\rm cross}$ is the
-median of those same four residuals. The measured onset sits at $+0.054$, $-0.098$, $-0.009$,
+crossing sits at $+0.196$, $+0.179$, $+0.182$ and $+0.177$ dex from the law's prediction $L(n)$, a
+spread of $0.019$ dex. Measured from $L(n)+\delta_{\rm cross}$ instead, it sits at $+0.016$,
+$-0.001$, $+0.002$ and $-0.003$ dex. The level is zero by construction, because $\delta_{\rm cross}$
+is the median of those same four residuals. The measured onset sits at $+0.054$, $-0.098$, $-0.009$,
 $+0.008$ dex from $L(n)+\delta_{\rm onset}$. The offset between onset and crossing on primes is $-0.351$, $-0.486$, $-0.400$, $-0.377$ dex, median $-0.389$. The source reports a much smaller gap for division ($-0.170$, which we could verify
 in the deposited text) and, for multiplication on primes, $-0.394$, a figure that was available when
 the pre-registration was written and is recorded there (\texttt{prereg/baseline.md}, Section~5). Our
@@ -426,7 +426,7 @@ whose onset behaves badly.
 \caption{The two timescales at six composite moduli. Each panel plots $\log_{10}T_{\rm gen}$
 (blue) and $\log_{10}T_{\rm mem}$ (orange) against $\log_{10}P$ over the fourteen widths, ten
 seeds per point, censored random-label runs excluded. The dashed vertical line is the measured
-crossover and the dotted line the measured onset. Moduli are ordered by $\omega$: $105$ and
+crossing and the dotted line the measured onset. Moduli are ordered by $\omega$: $105$ and
 $138$ ($\omega=3$), $100$ ($\omega=2$, not square-free) and $121$ ($\omega=1$), $106$ and $143$
 ($\omega=2$, square-free).}
 \label{fig:mechanism}
@@ -612,9 +612,10 @@ gives the per-modulus numbers. The non-monotonicity is a threshold effect rather
 at the nine moduli where the width above the onset still carries a zero-delay seed under this fit, the fitted
 probability of a positive delay at that width is between $0.7$ and $0.9$, so the seeds straddle the
 delay threshold. Both unphysical moduli return below their own
-crossover, at $-0.419$ dex for $n=108$ and $-0.257$ for $n=138$ against $+0.028$ and $+0.141$ under
-the first-crossing estimator. And at $n=143$ the smooth fit returns $-6.48$ dex, which is not a
-like-for-like number, so we do not offer it as a substitute for the pre-registered estimator. On the
+crossing, at $-0.419$ dex for $n=108$ and $-0.257$ for $n=138$ against $+0.028$ and $+0.141$ under
+the first-crossing estimator. At $n=143$ the smooth fit returns $-6.48$ dex. That is a degenerate fit
+rather than a measurement of the onset, so the smooth estimator is not offered as a substitute for
+the pre-registered one. On the
 Stage A grid the fitted crossing falls at or
 below the narrowest measured width for two of the four primes ($4.800$ against a grid that starts at
 $4.813$ for $n=97$, and $4.838$ against $5.025$ for $n=113$), so the smooth offset is extrapolated off the grid
@@ -714,7 +715,7 @@ and the largest prime factor over $n$ reaches $0.0763$ at $p=0.10$ and reverses 
 that carry it, $n=106$ and $n=134$, the only two with a prime factor above $n/3$, are dropped, to
 $0.0835$ against $0.0779$. On sixteen points we report no covariate-adjusted budget.
 
-\subsection{The crossover predicts the onset only through $L(n)$}
+\subsection{The crossing predicts the onset only through $L(n)$}
 \label{sec:partial}
 
 The raw relation between the two measured quantities looks strong. Across the sixteen composites the
@@ -746,11 +747,11 @@ $-0.3887$, to about $0.001$ dex. Medians are not additive, so that agreement is 
 not a construction. Reading the $-0.176$ as a compression of $+0.213$ dex treats the empirical term as a
 duration and the offset as if it were part of the effect. Reading it as a delay requires both ends to be measured with
 the same threshold, and the two pre-registered estimators do not do that: the onset compares
-validation accuracy $0.98$ with training $0.99$, the crossover compares validation $0.99$ with
+validation accuracy $0.98$ with training $0.99$, the crossing compares validation $0.99$ with
 random-label saturation.
 
 Matching the two thresholds would settle whether any delay remains, and we do not have it. The
-onset is defined against training accuracy $0.99$ and the crossover against random-label
+onset is defined against training accuracy $0.99$ and the crossing against random-label
 saturation, so a matched version needs an onset read off the same comparison as the crossing; the
 variants we tried identify only a minority of moduli and are not reported here. What the grid does
 measure is where each estimator sits relative to $L(n)$, which is what
@@ -760,12 +761,12 @@ duration. We therefore report no delay compression as a result.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig/f4_delay.pdf}
-\caption{The two estimators against each other. (a) Onset minus crossover in $\log_{10}$
+\caption{The two estimators against each other. (a) Onset minus crossing in $\log_{10}$
 parameter count for each modulus. This is the difference between the two pre-registered
 estimators, not a physical delay: by Eq.~\eqref{eq:identity} it is the difference of the two
 residuals less $0.389$. Horizontal lines mark the prime median ($-0.389$ over four primes, black
 squares) and the composite median ($-0.176$ over fifteen composites). (b) Onset residual against
-crossover residual, both measured after removing $L(n)$, with the $\pm\tau$ tolerance square and
+crossing residual, both measured after removing $L(n)$, with the $\pm\tau$ tolerance square and
 the least-squares fit (slope $+0.38$, $R^2=0.06$); the rank correlation is $+0.26$ ($p=0.34$).
 Once $L(n)$ is removed the two estimators share little information, and what remains does not reach significance.}
 \label{fig:delay}
@@ -783,9 +784,9 @@ assumes exchangeable signs, which one offset shared by all sixteen does not guar
 itself can be decomposed, because
 the per-seed data allow it.
 
-Every seed carries its own matched task and random-label run at every width, so the crossover
+Every seed carries its own matched task and random-label run at every width, so the crossing
 estimator of Section~\ref{sec:methods} can be applied to one seed's curve, and all ten seeds
-identify a crossover at all twenty moduli, composites and primes alike. A single seed's crossover
+identify a crossing at all twenty moduli, composites and primes alike. A single seed's crossing
 varies within a modulus by $0.045$ dex on average (RMS $0.047$, range $0.027$ at $n=130$ to $0.069$
 at $n=138$) and by $0.040$ dex on the four primes. Averaging ten seeds reduces that to a sampling
 standard deviation of $0.017$ dex for the modulus estimate, measured by the seed bootstrap. Against
@@ -815,7 +816,7 @@ ten seeds) and $n=130$ ($d=70$, eight of ten). Those are also the two cells with
 gap between memorisation and generalisation time in either grid, so the censoring removes exactly the
 runs that would have pushed $T_{\rm mem}$ up. Both crossings are bracketed far above the censored
 cells, at $n=125$ between $d=114$ and $d=122$ and at $n=130$ between $d=116$ and $d=124$, so the
-crossover estimates do not depend on them. The pre-registered minimum-of-eight-seeds crossover shifts
+crossing estimates do not depend on them. The pre-registered minimum-of-eight-seeds crossing shifts
 by $0.000$ dex for all sixteen moduli, so the crossing estimates are not artefacts of one or two
 seeds.
 
@@ -887,7 +888,7 @@ shows that it does not survive a change of threshold rule and that the apparent 
 across specifications is an artefact of substituting the onsets the estimator could not resolve. The
 stratified-solution reading below is therefore a hypothesis about why the crossing sits where it does,
 not a finding about the onset. Read through the
-capacity account, that means the network needs more width than the crossover itself requires before
+capacity account, that means the network needs more width than the crossing itself requires before
 generalisation wins, and the extra requirement is not explained by how many prime factors the
 modulus has or by how many zero-divisor pairs it contains. The natural
 remaining candidate is the internal structure of the computation: \citet{chen2026monoid} find
@@ -955,7 +956,7 @@ moduli and fails at five. That is computed from this paper's own measured compon
 \texttt{code/keff.py}, and it is the honest limit of what the crossing test establishes.
 
 The sensitivity check narrows what we can say about the onset, and it is worth being explicit
-about which claim it touches. The two moduli whose onset landed above their own crossover ($108$,
+about which claim it touches. The two moduli whose onset landed above their own crossing ($108$,
 $138$) are where the all-seeds-positive criterion is least stable: a median-based criterion puts both
 below their crossing, at $-0.419$ and $-0.257$ dex. Dropping both from the average leaves $+0.074$
 dex over thirteen moduli, which is the size of the effect if those two are treated as unresolved. The
@@ -1020,7 +1021,7 @@ part of the archived set.
 \emph{This is a recipe-level reproduction.} The authors' run databases are not public, so the
 Stage A offsets are measured on our runs, not theirs. The prime crossing residuals we measure
 ($+0.177$ to $+0.196$ dex from $L(n)$, $+0.016$ to $-0.003$ from $L(n)+\delta_{\rm cross}$) and the
-prime onset-minus-crossover gap we measure
+prime onset-minus-crossing gap we measure
 ($-0.389$ dex) suggest the reproduction is close, but it is not exact, and
 every composite residual inherits that uncertainty.
 
@@ -1042,7 +1043,7 @@ the smallest $z$ values.
 
 Seventeen random-label runs in two cells never saturated within the cap. They
 are excluded, not assigned the cap, which biases $T_{\rm mem}$ low in those cells, and
-they are the two cells where the memorisation timescale is largest. The crossover brackets do
+they are the two cells where the memorisation timescale is largest. The crossing brackets do
 not depend on them, but a longer cap would sharpen both cells.
 
 \section{Conclusion}

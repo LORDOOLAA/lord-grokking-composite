@@ -98,7 +98,7 @@ def f1():
         ax.set_ylabel(r'$\log_{10}$ epochs')
     h = [Line2D([], [], color='#0072B2', marker='o', ms=2.8, lw=1.0, label=r'$T_{\mathrm{gen}}$ (task labels)'),
          Line2D([], [], color='#D55E00', marker='s', ms=2.8, lw=1.0, label=r'$T_{\mathrm{mem}}$ (random labels)'),
-         Line2D([], [], color='0.25', ls='--', lw=0.9, label='measured crossover'),
+         Line2D([], [], color='0.25', ls='--', lw=0.9, label='measured crossing'),
          Line2D([], [], color='0.25', ls=':', lw=0.9, label='measured onset'),
          Line2D([], [], color='0.35', ls='--', lw=1.0, label='fitted law, same colour')]
     fig.legend(handles=h, loc='lower center', ncol=5, bbox_to_anchor=(0.5, -0.035),
@@ -111,7 +111,7 @@ def f1():
 def f2():
     fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.7))
     for ax, key, pkey, delta, lab in (
-            (axes[0], 'cross', 'pcross', DELTA_CROSS, 'crossover $P_{\\mathrm{cross}}$'),
+            (axes[0], 'cross', 'pcross', DELTA_CROSS, 'crossing $P_{\\mathrm{cross}}$'),
             (axes[1], 'onset', 'ponset', DELTA_ONSET, 'grokking onset $P_{\\mathrm{onset}}$')):
         xs = np.array([5.10, 5.85])
         ax.fill_between(xs, xs + delta - TAU, xs + delta + TAU, color='0.85', lw=0, zorder=0)
@@ -129,7 +129,7 @@ def f2():
                         ms=sx['ms'], lw=0.7, capsize=1.4, capthick=0.6, ls='none', zorder=3)
         ax.set_xlim(5.10, 5.85)
         ax.set_ylim(4.95, 6.00)
-        ax.set_xlabel(r'law crossover $L(n)=\log_{10}P$ from $K=0.5\,n^2\log_2(n+2)$')
+        ax.set_xlabel(r'law crossing $L(n)=\log_{10}P$ from $K=0.5\,n^2\log_2(n+2)$')
         ax.set_ylabel(r'measured $\log_{10}P$')
         ax.set_title(lab, pad=3)
     h = [Line2D([], [], ls='none', marker=STYLE[g]['marker'], color=STYLE[g]['color'],
@@ -175,7 +175,7 @@ def f3():
             ax.set_xlim(0.6, 3.4)
         else:
             ax.set_xlim(0.004, 0.041)
-        ax.set_ylabel(('crossover' if key == 'r_cross' else 'onset') + ' residual $r$')
+        ax.set_ylabel(('crossing' if key == 'r_cross' else 'onset') + ' residual $r$')
     fig.tight_layout()
     save(fig, 'f3_attribution')
 
@@ -201,7 +201,7 @@ def f4():
         ax.plot([v['n'] for v in pts], [v['delay'] for v in pts], sx['marker'], color=sx['color'],
                 ms=sx['ms'], ls='none')
     ax.set_xlabel('modulus $n$')
-    ax.set_ylabel(r'onset $-$ crossover  ($\log_{10}P$)')
+    ax.set_ylabel(r'onset $-$ crossing  ($\log_{10}P$)')
     ax.set_xlim(94, 148)
     ax.set_ylim(-0.55, 0.33)
 
@@ -225,7 +225,7 @@ def f4():
     ax.text(5.56, 5.56 - 0.176 + 0.015, 'composites $-0.176$', fontsize=6.2, rotation=38, ha='left', va='bottom')
     ax.set_xlim(*lim)
     ax.set_ylim(*lim)
-    ax.set_xlabel(r'measured crossover  $\log_{10}P$')
+    ax.set_xlabel(r'measured crossing  $\log_{10}P$')
     ax.set_ylabel(r'measured onset  $\log_{10}P$')
     fig.tight_layout()
     save(fig, 'f4_delay')
