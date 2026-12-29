@@ -117,7 +117,7 @@ attempts that were re-run, kept for completeness and excluded from every analysi
 
 - Model checkpoints. The ledger carries the epoch-level summaries the analysis uses, not weights.
 - Full per-epoch accuracy curves. The ledger records threshold epochs only. The 4,803 `trace.npz`
-  files (39,617,906 bytes) are public in [LORDOOLAA/threshold-invariance](https://github.com/LORDOOLAA/threshold-invariance),
+  files (39,617,906 bytes) are public in [LORDOOLAA/lord-threshold-invariance](https://github.com/LORDOOLAA/lord-threshold-invariance),
   under `traces/` at commit `b948b39`.
 - The source paper's run databases, which are not public. This is a recipe-level reproduction, not an
   exact one; the paper says so and quantifies the gap on primes.
