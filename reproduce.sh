@@ -23,7 +23,7 @@ python3 code/mktables.py
 python3 code/sens.py
 python3 code/sens_cross.py
 
-echo "[5b/9] the effective information budget, the variance decomposition and the sources of Tables 2 and 3 (t7.tex and t2.tex)"
+echo "[5b/9] the effective information budget, the variance decomposition, the b=0.50 and K=0.75 K_law variant of Section 7, and the sources of Tables 2 and 3 (t7.tex and t2.tex)"
 python3 code/keff.py
 
 echo "[5c/9] the level errors at the measured crossing, printed for the Discussion"

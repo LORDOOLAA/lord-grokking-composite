@@ -41,9 +41,11 @@ pre-registered: law constants from the source paper, a baseline offset from four
 composite run, and fixed tolerance and attribution rules.
 
 The prime-calibrated crossing prediction shows partial transfer to composite moduli, a measurement
-rather than a count of moduli inside a tolerance, though a law with
-$b=0.50$ and $K=0.75\,K_{\rm law}$ still puts its largest composite residual at $0.13$ dex, inside
-the tolerance, at all sixteen moduli. Inverting the law
+rather than a count of moduli inside a tolerance, and the count does discriminate: a law with
+$b=0.50$ and $K=0.75\,K_{\rm law}$ puts its largest composite residual at $0.313$ dex at $n=100$,
+inside the tolerance at only eleven of the sixteen, and its sixteen residuals span $0.383$ dex
+against the $0.352$ dex width of the $\pm\tau$ window, so that construction cannot hold everywhere.
+Inverting the law
 through all sixteen crossings gives an effective information budget of $0.67$ to $1.01$ times the
 prime-calibrated value, mean $0.85$ (SD $0.10$): read as the law's own error expressed in bits, as
 Section~\ref{sec:limitations} argues it must be, that is an over-assignment of about 15 percent,
@@ -455,7 +457,8 @@ K_{\rm eff}/K \;=\; 0.67 \text{ to } 1.01, \qquad \text{mean } 0.85,\ \ \text{SD
 \end{equation}
 Fifteen of the sixteen sit below one and the sixteenth, $n=134$, at $1.01$. The law assigns
 $K=\frac12 n^{2}\log_2(n+2)$ bits; the composites behave as though they needed about 15 percent fewer,
-and the residual scatter of $0.080$ dex is the scatter of this ratio. Fifteen of the sixteen
+and the residual scatter of $0.080$ dex is the scatter of this ratio, which in its own units has a
+standard deviation of $0.103$. Fifteen of the sixteen
 residuals are negative, a one-sided sign test at $p=0.0003$. That
 test is post-hoc, it is not one of the five pre-registered rules, and it does assume that the
 sixteen signs are exchangeable, which they need not be: every residual is measured against one
@@ -610,9 +613,9 @@ at the nine moduli where the width above the onset still carries a zero-delay se
 probability of a positive delay at that width is between $0.7$ and $0.9$, so the seeds straddle the
 delay threshold. Both unphysical moduli return below their own
 crossover, at $-0.419$ dex for $n=108$ and $-0.257$ for $n=138$ against $+0.028$ and $+0.141$ under
-the first-crossing estimator. And composite residuals average $-0.533$ dex with a standard deviation of $1.584$, which is not a
-like-for-like number, and at $n=143$ the smooth fit returns $-6.48$ dex, so we do not offer it as a
-substitute for the pre-registered estimator. On the Stage A grid the fitted crossing falls at or
+the first-crossing estimator. And at $n=143$ the smooth fit returns $-6.48$ dex, which is not a
+like-for-like number, so we do not offer it as a substitute for the pre-registered estimator. On the
+Stage A grid the fitted crossing falls at or
 below the narrowest measured width for two of the four primes ($4.800$ against a grid that starts at
 $4.813$ for $n=97$, and $4.838$ against $5.025$ for $n=113$), so the smooth offset is extrapolated off the grid
 and we do not claim the late bias is absent. We claim that it is estimator-dependent, and that the
@@ -691,12 +694,12 @@ was run after the pre-registered analysis and after the grid was seen, it uses t
 new compute, and it changes no pre-registered rule. Holding each modulus out
 in turn and predicting its residual by the mean of the other fifteen, which is the constant model
 with no covariate at all, gives a held-out RMSE of
-$0.082$ dex, against $0.138$ dex for predicting no shortfall at all, a reduction of $41\%$. The
+$0.082$ dex, against $0.136$ dex for predicting no shortfall at all, a reduction of $40\%$. The
 held-out prediction has the sign of the measured residual at fifteen of sixteen moduli, the exception
 being $n=134$, the one modulus above one. With a constant predictor that agreement is the sign
 test of Section~\ref{sec:budget} again, so the split test adds the size of the held-out error and
 not a new inference: the median absolute error is $0.093$ in units of the budget ratio, which is a
-median relative error of $0.110$ against the predicted value. That held-out error is
+median relative error of $0.109$ against the predicted value. That held-out error is
 $\sqrt{16/15}=1.0328$ times the observed
 spread of the sixteen, which is an algebraic identity rather than a finding: a leave-one-out
 constant predictor returns exactly $\sqrt{n/(n-1)}$ times the sample standard deviation, at
@@ -716,14 +719,14 @@ $0.0835$ against $0.0779$. On sixteen points we report no covariate-adjusted bud
 
 The raw relation between the two measured quantities looks strong. Across the sixteen composites the
 Spearman correlation between
-measured crossing and measured onset is $+0.861$ ($p=0.0001$) and the OLS slope is $+1.116$
+measured crossing and measured onset is $+0.861$ ($p=0.0002$) and the OLS slope is $+1.116$
 ($t=6.36$) with $R^2=0.76$. Almost all of it is the law's own coordinate. Both quantities carry
 $L(n)$, which spans $5.19$ to $5.78$ over the grid and dominates their variation, so two noisy
 estimators of the same function correlate with each other whether or not anything else links them.
 Removing $L(n)$ leaves little relation between what is left: the residuals of the two quantities
 have a Pearson correlation of $+0.25$ and a Spearman $\rho$ of $+0.26$ ($p=0.34$ over $10{,}000$
 permutations), a weak association that does not reach significance. The onsets themselves are ordered the way $L(n)$ orders them (Spearman $+0.918$), and
-so are the crossings ($+0.912$); the control shows that the crossing carries no ordinal information
+so are the crossings ($+0.900$); the control shows that the crossing carries no ordinal information
 beyond $L(n)$, not that the ordering is absent.
 Figure~\ref{fig:delay}(b) shows that residual scatter, with a shallow slope and no significant
 ordering, and the bulk of the points inside the tolerance square.
@@ -783,15 +786,15 @@ the per-seed data allow it.
 Every seed carries its own matched task and random-label run at every width, so the crossover
 estimator of Section~\ref{sec:methods} can be applied to one seed's curve, and all ten seeds
 identify a crossover at all twenty moduli, composites and primes alike. A single seed's crossover
-varies within a modulus by $0.054$ dex on average (RMS $0.058$, range $0.027$ at $n=130$ to $0.103$
-at $n=121$) and by $0.040$ dex on the four primes. Averaging ten seeds reduces that to a sampling
+varies within a modulus by $0.045$ dex on average (RMS $0.047$, range $0.027$ at $n=130$ to $0.069$
+at $n=138$) and by $0.040$ dex on the four primes. Averaging ten seeds reduces that to a sampling
 standard deviation of $0.017$ dex for the modulus estimate, measured by the seed bootstrap. Against
 an observed spread of $0.080$ dex that leaves a between-modulus standard deviation of $0.0776$ dex,
 so $95\%$ of the variance is real variation between moduli rather than seed noise; the same
 subtraction with the root-mean-square bootstrap error instead of its mean gives $0.0773$ dex and
 $94\%$. If one refuses to
 credit the ten-seed average and treats a modulus estimate as no better than a single seed, the
-between-modulus figure falls to $0.054$ dex and the share to $46\%$; that is the conservative bound,
+between-modulus figure falls to $0.064$ dex and the share to $66\%$; that is the conservative bound,
 and the conclusion does not depend on which of the two is used.
 
 Either way, the four primes cannot be used as a variance reference. Their residuals are
@@ -905,7 +908,7 @@ most of their variation, so the correlation is close to what two noisy copies of
 produce on their own. With $L(n)$ removed from both, the residual correlation is $+0.25$ (Pearson)
 and $+0.26$ (Spearman, $p=0.34$): a weak positive association that does not reach significance. The second is the ordinal claim, that a modulus which crosses over
 late also groks late: the onsets are in fact ordered the way $L(n)$ orders them (Spearman $+0.918$),
-and so are the crossings ($+0.912$), so the ordering is there, but it belongs to $L(n)$, and the
+and so are the crossings ($+0.900$), so the ordering is there, but it belongs to $L(n)$, and the
 crossing adds none of its own. A study that wants to test the law's ordering as a separate claim
 needs estimates whose error is small against the $0.6$ dex spread of $L(n)$ across the moduli, and
 ours are not: the onset interval is $\pm0.05$ dex at best and one-sided at nine of sixteen moduli.
@@ -940,14 +943,16 @@ design which estimates the slopes the way the source did, varying $n$ and $P$ to
 separate a right law from two wrong laws that cross in the right place.
 
 \emph{How far the law can be bent and still pass.} Substituting the measured components into
-Eqs.~\eqref{eq:tgen} to \eqref{eq:K} and recalibrating the offset on the four primes shows what the
-crossing test does not pin down. With $b=0.50$, the composite median of
+Eqs.~\eqref{eq:tgen} to \eqref{eq:K} and recalibrating the offset on the four primes shows how
+much wrongness in the components the crossing test tolerates. With $b=0.50$, the composite median of
 Section~\ref{sec:component}, and $K=0.75\,K_{\rm law}$, the prime-calibrated offset moves to
-$+0.86$ dex, no composite crossing moves by more than $0.12$ dex, and the largest composite
-residual becomes $0.13$ dex, inside $\tau=0.176$ at all sixteen moduli. A law whose components are
-wrong in the way we measure them therefore still places the crossing where the moduli cross. That is
-computed from this paper's own measured components, and it is the honest limit of what the crossing
-test establishes.
+$+0.864$ dex and no composite residual moves by more than $0.12$ dex, but the largest composite
+residual becomes $0.313$ dex at $n=100$, outside $\tau=0.176$, and only eleven of the sixteen sit
+inside it. The sixteen residuals span $0.383$ dex, wider than the $0.352$ dex of the $\pm\tau$
+window, so a law of that form cannot put all sixteen inside. A law whose components are wrong in
+the way we measure them therefore does not pass everywhere: it holds at eleven of the sixteen
+moduli and fails at five. That is computed from this paper's own measured components by
+\texttt{code/keff.py}, and it is the honest limit of what the crossing test establishes.
 
 The sensitivity check narrows what we can say about the onset, and it is worth being explicit
 about which claim it touches. The two moduli whose onset landed above their own crossover ($108$,
@@ -1073,7 +1078,8 @@ that is not already $L(n)$'s.
 The pre-registration, including the decision rules and the Stage A offsets, was committed to a
 public repository before the first composite run. The decision rules are \texttt{predictions.md} at
 commit \texttt{0f4af06} and the Stage A offsets are \texttt{baseline.md} at commit \texttt{47552506},
-both in \texttt{github.com/\allowbreak LORDOOLAA/\allowbreak grokking-composite}, both predating the
+both in \texttt{github.com/\allowbreak LORDOOLAA/\allowbreak lord-grokking-composite}, both predating
+the
 first Stage B run. The commit and its timestamp are the pre-registration: the rules and predictions
 in that file are unchanged from the commit, and the only later edit is its status line, corrected
 once the document was in fact committed. The archive contains the ledger of all $4310$ analysed runs (one JSON line per run with wall
@@ -1105,12 +1111,14 @@ accompanying code.
 \paragraph{Author contributions.} The author is the sole author. He designed the study, wrote the
 pre-registration, ran the experiments, carried out the analysis and wrote the manuscript.
 
+\begin{sloppypar}
 \paragraph{Data and code availability.} The pre-registration, both run ledgers, the analysis and
 figure code and the LaTeX source of this paper are at
-\url{https://github.com/LORDOOLAA/grokking-composite}. The archive will be deposited on
+\url{https://github.com/LORDOOLAA/lord-grokking-composite}. The archive will be deposited on
 acceptance, and its DOI \zenodoDOI{} will resolve to the exact snapshot used here. The two commit hashes that fix the pre-registration and the Stage~A
 offsets are given in the Reproducibility section, and \texttt{reproduce.sh} regenerates the figures and the
 table sources listed in the Reproducibility section from the ledgers.
+\end{sloppypar}
 
 \paragraph{Consent to participate.} Not applicable: the study involves no human participants.
 

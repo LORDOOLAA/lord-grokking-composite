@@ -149,14 +149,14 @@ L3 += [r'\midrule',
 
 os.makedirs(OUT, exist_ok=True)
 # t2 (the verdict table) is superseded by code/keff.py, which writes tab/t2.tex as the
-# rival-information-budget table and tab/t7.tex as the per-modulus budget.  t1 is written as a
-# draft: the typeset tab/t1.tex carries two columns this script does not build (the bootstrap
-# unidentified fraction u and the onset-minus-crossover difference), and is the source the paper
-# includes, so the draft is written beside it rather than over it.
+# rival-information-budget table and tab/t7.tex as the per-modulus budget.  t1 is NOT written
+# here: paper/tab/t1.tex is the source the paper includes and reproduce.sh must leave it alone,
+# so only the draft cross-check t1_generated.tex is emitted.  The draft omits the bootstrap
+# unidentified fraction u from the four prime rows, which tab/t1.tex carries.
 DRAFT1 = ('% Draft cross-check written by code/mktables.py. The paper includes paper/tab/t1.tex,\n'
           '% typeset by hand, which carries two columns this script does not build: the bootstrap\n'
           '% unidentified fraction u and the onset-minus-crossover difference. Nothing inputs this file.')
-for name, lines in (('t1', L1), ('t1_generated', [DRAFT1] + L1), ('t3', L3)):
+for name, lines in (('t1_generated', [DRAFT1] + L1), ('t3', L3)):
     open('%s/%s.tex' % (OUT, name), 'w').write('\n'.join(lines) + '\n')
 
 print('=== checks vs stageB_results.md')

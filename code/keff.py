@@ -101,15 +101,18 @@ def k_crt(n):
 
 # ---------------------------------------------------------------- the law
 
-def l_from_K(n, K):
+def l_from_K(n, K, b=None):
     """The lower crossover of the fitted law in log10 P, for information budget K.
 
     Same construction as pipeline/law.py: scan for the first sign change of
-    log T_gen - log T_mem from below, then bisect.
+    log T_gen - log T_mem from below, then bisect.  b overrides the generalisation
+    exponent, which is how Section 7 asks what a law with the measured composite
+    slope would predict.
     """
+    b = law.b if b is None else b
     def h(lp):
         P = 10.0 ** lp
-        lg = math.log(law.A) + law.a * math.log(n) - law.b * math.log(P)
+        lg = math.log(law.A) + law.a * math.log(n) - b * math.log(P)
         lm = math.log(law.B) + law.GAMMA * K / (law.C * P)
         return lg - lm
     lo, hi = 0.0, 9.0
@@ -309,6 +312,27 @@ def main():
     out['rival'] = rival
     crt = [r for r in rival if r['key'] == 'crt'][0]
 
+    # ---- 2b. the bent law of Section 7: the measured composite generalisation slope
+    #          (b=0.50) with a budget reduced to 0.75 K_law, recalibrated on the four
+    #          primes by the same median-offset rule.  This is the sensitivity check that
+    #          Section 7 reports: how wrong can the components be before the crossing test
+    #          fails, and at how many moduli does a law of this form still hold?
+    BENT_B, BENT_KF = 0.50, 0.75
+    Lb = {n: l_from_K(n, BENT_KF * k_law(n), b=BENT_B) for n in meas}
+    off_b = st.median([meas[n] - Lb[n] for n in PRIMES])
+    rb = [meas[n] - Lb[n] - off_b for n in COMPS]
+    shift_r = [rb[i] - rec[n]['r_cross'] for i, n in enumerate(COMPS)]
+    shift_L = [rec[n]['L'] - Lb[n] for n in COMPS]
+    out['bent'] = dict(b=BENT_B, k_factor=BENT_KF, offset=off_b,
+                       worst=max(abs(x) for x in rb),
+                       worst_n=COMPS[max(range(len(rb)), key=lambda i: abs(rb[i]))],
+                       n_inside=sum(1 for x in rb if abs(x) <= TAU),
+                       span=max(rb) - min(rb), two_tau=2 * TAU,
+                       resid_shift_max=max(abs(x) for x in shift_r),
+                       resid_shift_lo=min(shift_r), resid_shift_hi=max(shift_r),
+                       cross_shift_max=max(abs(x) for x in shift_L),
+                       resid=rb)
+
     # ---- 3. the variance decomposition
     cr = [rec[n]['r_cross'] for n in COMPS]
     s_tot = st.stdev(cr)
@@ -404,6 +428,18 @@ def main():
     print('CRT: gap vs measured %.2f..%.2f dex, %d of 16 informative, coincident %s, factor %.0f..%.0f' % (
         crt['gap_min'], crt['gap_max'], crt['n_informative'], crt['coincident'],
         10 ** crt['shift_min'], 10 ** crt['shift_max']))
+    print()
+    bent = out['bent']
+    print('=== 2b. the bent law of Section 7 (b=%.2f, K=%.2f K_law)' % (bent['b'], bent['k_factor']))
+    print('offset (median prime residual) %+.3f; largest |r| %.3f at n=%d; inside tau %.3f: %d/16; '
+          'span %.3f against 2*tau %.3f' % (
+              bent['offset'], bent['worst'], bent['worst_n'], TAU, bent['n_inside'],
+              bent['span'], bent['two_tau']))
+    print('largest move in a composite residual %.3f (range %+.3f to %+.3f); '
+          'largest move in the law\'s own crossing %.3f' % (
+              bent['resid_shift_max'], bent['resid_shift_lo'], bent['resid_shift_hi'],
+              bent['cross_shift_max']))
+    print('   residuals: ' + ' '.join('%d %+.3f' % (n, x) for n, x in zip(COMPS, bent['resid'])))
     print()
     print('=== 3. variance decomposition')
     print('residual mean %+.3f SD %.3f SE %.3f (n=16)' % (dec['mean'], dec['sd'], dec['se']))
